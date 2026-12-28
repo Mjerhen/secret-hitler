@@ -3,7 +3,7 @@ const fs=require('fs'),r=f=>fs.readFileSync(__dirname+'/src/'+f,'utf8');
 // Bilderna läggs in i sidan, så att ingen kan se på nätverket eller laddtiden vilken roll någon får.
 const dir=__dirname+'/src/bilder/',img=Object.fromEntries(fs.readdirSync(dir).filter(f=>f.endsWith('.webp')).sort().map(f=>[f.slice(0,-5),'data:image/webp;base64,'+fs.readFileSync(dir+f,'base64')]));
 // Ikon och helskärmsläge. Startfilen för Windows har bara själva sidan, så där tas raderna bort.
-const app=`<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon/ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="ikon/ikon-180.png">
+const app=`<link rel="manifest" href="manifest.webmanifest?v=2"><link rel="icon" href="ikon/logo-192.png" type="image/png"><link rel="apple-touch-icon" href="ikon/logo-180.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Secret Hitler"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 `;
 const qr=r('qrcode.js');

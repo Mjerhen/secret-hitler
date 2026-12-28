@@ -32,7 +32,7 @@ Den här versionen är en bearbetning och är inte gjord eller godkänd av uppho
 
 - Bilderna i `src/bilder/` är beskurna, förminskade och färglagda från originalets svartvita utskriftsversion.
 - Reglerna är överförda till en app, och texterna är skrivna på svenska.
-- Appikonen, spelplanernas ramar och kortbaksidan är nya.
+- Appikonen är originalets logotyp på en ny bakgrund. Spelplanernas ramar och kortbaksidan är nya.
 
 Versionen delas under samma licens, se [LICENSE](LICENSE). Den får inte användas kommersiellt, och den får inte läggas upp i någon appbutik utan upphovspersonernas godkännande.
 
