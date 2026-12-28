@@ -10,6 +10,8 @@ En svensk, inofficiell mobilversion av sällskapsspelet Secret Hitler för 5–1
 
 Det går också att skicka runt en enda mobil.
 
+**Som app:** öppna sidan i Safari på iPhone och välj Dela → Lägg till på hemskärmen. På Android: Chrome-menyn → Lägg till på startskärmen.
+
 **Utan internet:** dubbelklicka på `Starta Secret Hitler.bat` på en Windows-dator. Mobilerna behöver vara på samma wifi som datorn.
 
 ## Så fungerar det
