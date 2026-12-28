@@ -155,15 +155,15 @@ while ($true) { [ShServer]::StayAwake(); Start-Sleep -Seconds 20 }
 <html lang="sv"><head><meta charset="utf-8"><title>Secret Hitler</title>
 <meta name="claude:search" content="Secret Hitler på svenska: ett digitalt sällskapsspel med dolda roller för 5–10 spelare runt samma bord. Man skriver in spelarna i sittordning, får en hemlig roll, röstar om regeringar och antar lagar. Mörk affischstil i rött, blått och gult. Bluffspel, social deduction, party game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#211a1c"><meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Germania+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@800&family=Jost:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#211a1c;--deep:#171214;--ink:#f6ead2;--dim:#c3b3a0;--line:#54434a;--lib:#2f87a8;--fas:#d23f2c;--sun:#f0b93a;--card:#f6ead2;--cardink:#231b1d}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Barlow",system-ui,sans-serif;overflow-x:clip;min-height:100dvh}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Jost",system-ui,sans-serif;overflow-x:clip;min-height:100dvh}
 #app{max-width:560px;margin:auto;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-h1,h2,h3{font-family:"Germania One","Barlow",serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:52px}h2{font-size:32px}h3{font-size:22px}p{margin:8px 0}
+h1,h2,h3{font-family:"Grenze Gotisch","Jost",serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:58px}h2{font-size:35px}h3{font-size:25px}p{margin:8px 0}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;min-height:48px;border:0;border-radius:6px;padding:10px 16px;background:#3b2e33;color:var(--ink);font-weight:600;touch-action:manipulation}
 button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -174,13 +174,13 @@ button:disabled{opacity:.4;cursor:default}
 .hero{margin:calc(-1*max(12px,env(safe-area-inset-top))) calc(50% - 50vw) 20px;background:var(--fas);overflow:hidden}
 .hero svg{display:block;width:100%;height:min(46dvh,400px)}
 input{width:100%;min-height:48px;background:var(--deep);border:2px solid var(--line);border-radius:6px;padding:8px 12px;font-size:17px}
-.code{font-family:"Germania One",serif;font-size:44px;letter-spacing:.08em;line-height:1}
+.code{font-family:"Jost",sans-serif;font-weight:700;font-size:40px;letter-spacing:.08em;line-height:1}
 .codein{text-transform:uppercase;font-size:24px;text-align:center;letter-spacing:.12em}
 .names{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .names li{display:grid;grid-template-columns:26px minmax(0,1fr) 44px 44px 44px;gap:6px;align-items:center}
 .names button{padding:0;min-height:48px}.num{text-align:center;color:var(--dim)}
 .top{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:48px;margin-bottom:8px}
-.top b{font-family:"Germania One",serif;font-weight:400;font-size:21px}
+.top b{font-family:"Grenze Gotisch",serif;font-weight:800;font-size:24px}
 .bad{background:var(--sun);color:#231b1d;border-radius:6px;padding:10px 14px;margin:0 0 12px;font-weight:600}
 .task{background:var(--card);color:var(--cardink);border-radius:10px;padding:18px 16px;margin-bottom:16px}
 .task .dim{color:#66564f}.task button:not(.go){background:#e3d3b4;color:var(--cardink)}.task .go{background:var(--cardink);color:var(--card)}
@@ -190,11 +190,11 @@ input{width:100%;min-height:48px;background:var(--deep);border:2px solid var(--l
 .pick button{min-height:54px;overflow-wrap:anywhere}
 .task button.on:not(.go){background:var(--sun);box-shadow:inset 0 0 0 3px var(--cardink)}
 .hand{padding-top:10px;display:flex;gap:10px;justify-content:center}
-.task button.law,.law{flex:0 1 128px;aspect-ratio:5/7;padding:10px 6px;border-radius:8px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-family:"Germania One",serif;font-size:19px;line-height:1.05;text-align:center;font-weight:400}
+.task button.law,.law{flex:0 1 128px;aspect-ratio:5/7;padding:10px 6px;border-radius:8px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-family:"Grenze Gotisch",serif;font-size:21px;line-height:1.05;text-align:center;font-weight:800}
 .task .law.L{background:#236f8c}.task .law.F{background:#b93222}.law svg{width:62%;fill:currentColor}
 .task button.law.on{background:#236f8c;box-shadow:0 0 0 4px var(--card),0 0 0 8px var(--cardink);transform:translateY(-6px)}.task button.law.F.on{background:#b93222}
 .vote{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.task .vote button{min-height:104px;font:400 40px/1 "Germania One",serif}
+.task .vote button{min-height:104px;font:800 46px/1 "Grenze Gotisch",serif}
 .board{display:grid;gap:12px;margin-bottom:18px}
 .track{padding:10px 12px 12px;border-radius:10px}.track.L{background:#1f647e}.track.F{background:#a42c1e}
 .track header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}

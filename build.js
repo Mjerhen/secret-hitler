@@ -9,7 +9,7 @@ fs.writeFileSync(__dirname+'/index.html',`<!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8"><title>Secret Hitler</title>
 <meta name="claude:search" content="Secret Hitler på svenska: ett digitalt sällskapsspel med dolda roller för 5–10 spelare runt samma bord. Man skriver in spelarna i sittordning, får en hemlig roll, röstar om regeringar och antar lagar. Mörk affischstil i rött, blått och gult. Bluffspel, social deduction, party game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#211a1c"><meta name="robots" content="noindex">
-${app}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Germania+One&display=swap">
+${app}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@800&family=Jost:wght@400;500;600;700&display=swap">
 <style>
 ${r('style.css')}</style></head><body><main id="app"></main><dialog id="dlg" aria-label="Dialog"></dialog>
 <script>

@@ -30,4 +30,6 @@ Secret Hitler är skapat av Max Temkin, Mike Boxleiter och Tommy Maranges, illus
 
 Den här versionen är en bearbetning: reglerna är överförda till en app, texterna är skrivna på svenska och bilderna är nyritade. Den är inte gjord eller godkänd av upphovspersonerna. Den delas under samma licens, se [LICENSE](LICENSE), och får inte användas kommersiellt.
 
+Rubrikerna är satta i Grenze Gotisch och övrig text i Jost, två fria typsnitt (SIL Open Font License) som hämtas från Google Fonts.
+
 QR-koderna skapas med [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) av Kazuhiko Arase, MIT-licens.

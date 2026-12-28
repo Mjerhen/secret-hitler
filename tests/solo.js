@@ -14,4 +14,4 @@ let n=0;while(!await f.$('.end')&&n<4000){n++;await f.evaluate(()=>{const T=docu
  if(n==60){await f.click('[data-a=role]');await p.screenshot({path:__dirname+'/bilder/f-role.png'});await f.click('[data-a=close]')}}
 const wide=await f.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
 await f.evaluate(()=>document.querySelector('.table').scrollIntoView({block:'center'}));await p.screenshot({path:__dirname+'/bilder/f-table.png'});
-console.log('solo klart',n,'| för få namn:',note,'| overflow',wide,'| typsnitt',await f.evaluate(()=>document.fonts.check('20px "Germania One"','åäö')&&[...document.fonts].filter(x=>x.status=='loaded').map(x=>x.family+x.weight)),'fel',errs);await b.close()})().catch(e=>{console.log(e);process.exit(1)});
+console.log('solo klart',n,'| för få namn:',note,'| overflow',wide,'| typsnitt',await f.evaluate(()=>document.fonts.check('800 20px "Grenze Gotisch"','åäö')&&[...document.fonts].filter(x=>x.status=='loaded').map(x=>x.family+x.weight)),'fel',errs);await b.close()})().catch(e=>{console.log(e);process.exit(1)});
