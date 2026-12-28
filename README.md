@@ -26,9 +26,15 @@ Koden ligger i `src/`. Kör `node build.js` för att bygga om `index.html` och s
 
 ## Upphov och licens
 
-Secret Hitler är skapat av Max Temkin, Mike Boxleiter och Tommy Maranges, illustrerat av Mackenzie Schubert och utgivet av Goat, Wolf, & Cabbage LLC. Originalet är licensierat under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.sv).
+[Secret Hitler](https://www.secrethitler.com/) är skapat av Mike Boxleiter, Tommy Maranges och Mac Schubert och licensierat under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.sv).
 
-Den här versionen är en bearbetning: reglerna är överförda till en app, texterna är skrivna på svenska och bilderna är nyritade. Den är inte gjord eller godkänd av upphovspersonerna. Den delas under samma licens, se [LICENSE](LICENSE), och får inte användas kommersiellt.
+Den här versionen är en bearbetning och är inte gjord eller godkänd av upphovspersonerna. Det här är ändrat:
+
+- Bilderna i `src/bilder/` är beskurna, förminskade och färglagda från originalets svartvita utskriftsversion.
+- Reglerna är överförda till en app, och texterna är skrivna på svenska.
+- Appikonen, spelplanernas ramar och kortbaksidan är nya.
+
+Versionen delas under samma licens, se [LICENSE](LICENSE). Den får inte användas kommersiellt, och den får inte läggas upp i någon appbutik utan upphovspersonernas godkännande.
 
 Rubrikerna är satta i Grenze Gotisch och övrig text i Jost, två fria typsnitt (SIL Open Font License) som hämtas från Google Fonts.
 

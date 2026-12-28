@@ -83,3 +83,16 @@ a{color:var(--sun)}
 .task .vote button:not(.go){background:#fff8e6;border:2px solid var(--cardink);box-shadow:inset 0 0 0 4px #fff8e6,inset 0 0 0 5px var(--cardink),0 4px 0 #0004;border-radius:3px;min-height:128px;display:grid;place-content:center;gap:8px}.task .vote button.on:not(.go){background:var(--sun);box-shadow:inset 0 0 0 4px var(--sun),inset 0 0 0 7px var(--cardink)}
 .vote small{font:600 13px "Jost",sans-serif}
 .table .top-t{background:repeating-radial-gradient(ellipse at 30% 20%,#653f2d 0 9px,#5d3a2a 9px 18px)}
+
+/* Originalets bilder */
+img{display:block;max-width:100%}.hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hero{background:radial-gradient(circle at 50% 46%,#f0b93a 0 min(44vw,210px),#0000 calc(min(44vw,210px) + 1px)),var(--fas);padding:max(34px,env(safe-area-inset-top)) 16px 0;text-align:center}
+.hero .i-logo{width:min(78vw,360px);margin:0 auto}.hero div{display:flex;justify-content:center;gap:28px;margin:18px 0 -46px}.hero .i-parti{width:min(34vw,150px)}
+.role img{width:100%;height:auto;aspect-ratio:420/440;object-fit:cover;object-position:top;border-bottom:5px solid var(--card);margin-bottom:12px}
+.role{min-height:560px}.role.party{min-height:0;padding-top:20px}.role.party img{width:60%;aspect-ratio:1;border:0;margin:0 auto 12px}
+.task button.law,.law,.task button.law.on,.task button.law.F.on,.task .law.L,.task .law.F{aspect-ratio:auto;background:none;border:0;outline:0;box-shadow:none;padding:0;color:var(--cardink);justify-content:flex-start;gap:8px}
+.law img{width:100%;border-radius:8px;box-shadow:0 3px 0 #0005}.task button.law.on img{outline:5px solid var(--sun);box-shadow:0 0 0 7px var(--cardink)}
+.slot,.F .slot{aspect-ratio:220/337;padding:0}.slot span{justify-items:center;gap:4px}.slot .i-kraft{width:25px}.slot .i-parti{width:34px}
+.slot.full{border:0;background:none;box-shadow:0 2px 0 #0005;overflow:hidden}.slot.full img{width:100%}
+.task .vote button:not(.go),.task .vote button.on:not(.go){background:none;border:0;padding:0;min-height:0;font:600 19px "Jost",sans-serif;box-shadow:none}
+.vote img{width:100%;border-radius:6px;box-shadow:0 3px 0 #0004}.task .vote button.on img{outline:5px solid var(--sun);box-shadow:0 0 0 7px var(--cardink)}

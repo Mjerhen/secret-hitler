@@ -5,32 +5,13 @@ const framed = (() => { try { return self !== top; } catch { return true; } })()
 const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const cleanCode = s => s.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
 
-const ART = {
-  L: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 30c10 1 15-2 19-9C26 12 34 6 46 4c-4 5-5 9-4 14 2-5 8-8 13-6l6 5-7 2c0 14-9 24-22 25l-9 12-4-11C11 43 6 38 4 30z"/></svg>',
-  F: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C17 4 8 14 8 27c0 8 4 14 10 17v10h7v-6h4v6h6v-6h4v6h7V44c6-3 10-9 10-17C56 14 47 4 32 4zM22 35a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm20 0a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM32 34l4 8h-8z"/></svg>',
-  H: '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="M6 10c16 6 36 6 52 0 2 26-8 46-26 50C14 56 4 36 6 10zm9 14c2 6 11 7 14 2-4-3-9-4-14-2zm34 0c-5-2-10-1-14 2 3 5 12 4 14-2zM26 38v7h12v-7zm-3 13c6 3 12 3 18 0-6-1-12-1-18 0z"/></svg>'
-};
-/* Egna porträtt till rollkorten. Alla är lika stora och ligger i sidan, så att laddningen inte avslöjar något. */
-const FACE = {
-  L: `<svg viewBox="0 0 240 200" aria-hidden="true"><rect width="240" height="200" fill="#8fc3d3"/><circle cx="176" cy="112" r="62" fill="#f6ead2" opacity=".55"/><path fill="#173f50" d="M28 200c2-46 26-62 58-66h24c32 4 56 20 58 66z"/><path fill="#e9bf94" d="M84 112h28v28l-14 14-14-14z"/><path fill="#f3d0a8" d="M66 74c0-40 64-40 64 0 0 32-14 50-32 50s-32-18-32-50z"/><path fill="#7a3b22" d="M54 68c-2-40 86-48 92-6l12 8c-32 4-70 2-104-2z"/><path fill="#231b1d" d="M80 84h10v5H80zm26 0h10v5h-10zM86 106q12 8 24 0v4q-12 7-24 0z"/><path fill="#c43f2c" d="M84 136l14 16 14-16 6 10-20 16-20-16z"/><path fill="#173f50" d="M140 176l30-30 12 10-26 40z"/><g stroke="#231b1d" stroke-width="5" fill="none"><path d="M162 84q14-26 28 0"/></g><path fill="#231b1d" d="M156 84h40v8h-40zm0 56h40v10h-40z"/><path fill="#f0b93a" d="M160 92h32v48h-32z"/><path fill="#fff4d0" d="M176 100q14 20 0 34-14-14 0-34z"/></svg>`,
-  F: `<svg viewBox="0 0 240 200" aria-hidden="true"><rect width="240" height="200" fill="#e0664f"/><path fill="#7d1f16" d="M0 200V60l34-22 30 22v140zm176 0V48l34-26 30 26v152z"/><path fill="#f0b93a" d="M14 84h12v18H14zm22 0h12v18H36zm162-8h12v18h-12z"/><path fill="#171214" d="M40 200c4-54 32-70 62-74h36c30 4 58 20 62 74z"/><path fill="#171214" d="M96 76h48v66H96z"/><path fill="#e9bf94" d="M88 74h64c0 38-12 58-32 58s-32-20-32-58z"/><path fill="#171214" d="M50 70q70-20 140 0v10q-70-14-140 0zM80 66l8-46q32-12 64 0l8 46q-40-10-80 0z"/><path fill="#f6ead2" d="M84 82q36-10 72 0l-6 22q-14 6-24-6h-12q-10 12-24 6z"/><path fill="#171214" d="M94 90q10-4 16 4-10 4-16-4zm52 0q-10-4-16 4 10 4 16-4zM108 116q14 4 26-4-8 12-26 4z"/><path fill="#33191b" d="M70 200l26-62 24 30 24-30 26 62z"/></svg>`,
-  H: `<svg viewBox="0 0 240 200" aria-hidden="true"><rect width="240" height="200" fill="#5b1d1a"/><circle cx="120" cy="104" r="84" fill="#f0b93a"/><path fill="#171214" d="M20 200c6-40 40-54 74-58h52c34 4 68 18 74 58z"/><path fill="#171214" d="M80 62l6-50q34-10 68 0l6 50z"/><path fill="#171214" d="M48 62q72-12 144 0v12q-72-10-144 0z"/><path fill="#d23f2c" d="M81 50q39-7 78 0l2 12q-41-6-82 0z"/><path fill="#f6ead2" d="M74 78q46-8 92 0c4 46-12 84-46 94-34-10-50-48-46-94z"/><path fill="#171214" d="M85 100c5 15 24 17 30 5-9-7-20-9-30-5zm70 0c-10-4-21-2-30 5 6 12 25 10 30-5zM98 140q22 16 44 0-22 8-44 0z"/></svg>`
-};
-const PW = {
-  peek: '<path d="M4 20s10-13 20-13 20 13 20 13-10 13-20 13S4 20 4 20z"/><circle cx="24" cy="20" r="5"/>',
-  inv: '<circle cx="20" cy="18" r="12"/><path d="M29 27l13 13"/>',
-  special: '<path d="M8 22h32v18H8zM18 22V6h12v16M16 28h16"/>',
-  kill: '<circle cx="24" cy="24" r="14"/><path d="M24 4v12M24 32v12M4 24h12M32 24h12"/>', '': ''
-};
+/* Bilderna i src/bilder/ kommer från originalets utskriftsversion. build.js lägger in dem i sidan som IMG,
+   så att alla roller laddas samtidigt och är lika stora. */
+const pic = (n, alt = '') => `<img src="${IMG[n]}" alt="${alt}" class="i-${n.split('-')[0]}">`;
 const PWNAME = {peek: 'Titta på korten', inv: 'Granska spelare', special: 'Extraval', kill: 'Avrättning'};
 const PWSHORT = {peek: 'Titta', inv: 'Granska', special: 'Extraval', kill: 'Avrätta'};
 const law = c => c === 'L' ? 'Liberal lag' : 'Fascistisk lag';
-const HERO = `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Fem skuggfigurer runt ett bord, en av dem håller en mask"><rect width="400" height="300" fill="#d23f2c"/><circle cx="200" cy="150" r="118" fill="#f0b93a"/>
-<g fill="#5b1d1a"><path d="M20 300c0-62 18-84 50-88-14-8-18-36-12-52h-14v-8h12v-26h40v26h12v8H94c6 18 2 44-12 52 32 4 50 26 50 88z"/><path d="M268 300c0-62 18-84 50-88-14-8-20-26-18-48-4-34 44-34 40 0 2 22-4 40-18 48 32 4 50 26 50 88z"/></g>
-<g fill="#33191b"><path d="M82 300c0-58 16-80 48-86-14-8-20-28-14-46h-16c4-8 8-10 14-10 0-24 36-24 36 0 6 0 10 2 14 10h-16c6 18 0 38-14 46 32 6 48 28 48 86z"/><path d="M222 300c0-58 16-80 48-86-12-8-18-22-16-40-12-34 52-38 46-4 4 20-2 36-14 44 32 6 48 28 48 86z"/></g>
-<path fill="#171214" d="M132 300c0-70 20-92 54-98-16-10-22-32-18-54h-22v-9h20l4-40h60l4 40h20v9h-22c4 22-2 44-18 54 34 6 54 28 54 98z"/>
-<path fill="#d23f2c" d="M167 134h66v7h-66z"/><g transform="translate(236 176) rotate(14)"><path fill="#f6ead2" d="M0 0c16 6 34 6 50 0 2 26-8 46-25 50C8 46-2 26 0 0z"/><path fill="#171214" d="M9 15c3 6 11 7 14 2-4-3-9-4-14-2zm32 0c-5-2-10-1-14 2 3 5 11 4 14-2zM16 36c6 4 12 4 18 0-6-1-12-1-18 0z"/></g>
-<path fill="#171214" d="M218 262c10-30 24-34 44-40l8 12c-10 6-16 16-20 34z"/><path fill="#211a1c" d="M0 300v-22c120-22 280-22 400 0v22z"/></svg>`;
+const HERO = `${pic('logo')}<div>${pic('parti-L')}${pic('parti-F')}</div>`;
 
 /* ---------- Tillstånd ---------- */
 let screen = 'home', H = null, C = null, room = null, view = null, lastHeard = 0, me = null, notice = '';
@@ -139,12 +120,12 @@ const btn = (a, label, cls = '', x = '', dis = false) => `<button type="button" 
 const N = i => esc(view.names[i]);
 
 function homeView() {
-  return `<div class="hero">${HERO}</div><div class="stack"><h1>Secret Hitler</h1>
+  return `<div class="hero">${HERO}</div><div class="stack"><h1 class="hid">Secret Hitler</h1>
   <p>Bluffspelet för 5–10 spelare runt samma bord. Appen delar ut hemliga roller, räknar röster och sköter lagkorten.</p>
   ${btn('setup', 'Skapa ett spel', 'go')}
   ${framed ? '' : `<form id="joinf" class="stack"><label for="code">Har någon redan skapat spelet? Skriv in koden.</label><input id="code" class="codein" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false">${btn('join', 'Gå med', 'wide')}</form>`}
   <p id="note" role="status">${esc(notice)}</p>${rules()}
-  <p class="small dim">Inofficiell, ideell version. Secret Hitler är skapat av Max Temkin, Mike Boxleiter och Tommy Maranges, illustrerat av Mackenzie Schubert och licensierat under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.sv">CC BY-NC-SA 4.0</a>. Den här versionen har samma licens. Text, bild och gränssnitt är omgjorda.</p></div>`;
+  <p class="small dim">Inofficiell, ideell version. <a href="https://www.secrethitler.com/">Secret Hitler</a> är skapat av Mike Boxleiter, Tommy Maranges och Mac Schubert och licensierat under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.sv">CC BY-NC-SA 4.0</a>. Bilderna kommer från originalets utskriftsversion. Ändringar: bilderna är beskurna och färglagda, texterna är på svenska och reglerna sköts av en app. Den här versionen har samma licens.</p></div>`;
 }
 function setupView() {
   const k = setup.names.length;
@@ -182,10 +163,10 @@ const COVER = {role: ['Din hemliga roll', 'Se till att ingen annan ser skärmen.
 const PICK = {nominate: ['Välj din kansler', 'Prata gärna med bordet först.', 'Föreslå'], inv: ['Granska en spelare', 'Du får se om spelaren är liberal eller fascist.', 'Granska'], special: ['Utlys extraval', 'Välj vem som blir nästa president.', 'Utse'], kill: ['Avrätta en spelare', 'Spelaren åker ut. Var det Hitler vinner liberalerna.', 'Avrätta']};
 function roleCard(p) {
   const t = {L: ['Liberal', 'Du vet inte vilka fascisterna är. Hitta dem.'], F: ['Fascist', 'Skydda Hitler och få igenom fascistiska lagar.'], H: ['Hitler', p.mates.length ? 'Verka liberal och bli vald till kansler.' : 'Fascisterna vet vem du är, men du vet inte vilka de är.']}[p.role];
-  return `<div class="role ${p.role}">${FACE[p.role]}<h2>${t[0]}</h2><p>${t[1]}</p>${p.mates.map(([j, r]) => `<p><b>${N(j)}</b> är ${r === 'H' ? 'Hitler' : 'fascist'}.</p>`).join('')}</div>`;
+  return `<div class="role ${p.role}">${pic('roll-' + p.role)}<h2>${t[0]}</h2><p>${t[1]}</p>${p.mates.map(([j, r]) => `<p><b>${N(j)}</b> är ${r === 'H' ? 'Hitler' : 'fascist'}.</p>`).join('')}</div>`;
 }
-const lawBtn = (c, i) => `<button type="button" data-a="sel" data-x="${i}" aria-pressed="${sel === i}" class="law ${c} ${sel === i ? 'on' : ''}">${ART[c]}<span>${law(c)}</span></button>`;
-const lawCard = c => `<div class="law ${c}">${ART[c]}<span>${law(c)}</span></div>`;
+const lawBtn = (c, i) => `<button type="button" data-a="sel" data-x="${i}" aria-pressed="${sel === i}" class="law ${c} ${sel === i ? 'on' : ''}">${pic('lag-' + c)}<span>${law(c)}</span></button>`;
+const lawCard = c => `<div class="law ${c}">${pic('lag-' + c)}<span>${law(c)}</span></div>`;
 function taskView(g, mine) {
   const i = mine.find(j => need(g, j)), many = mine.length > 1;
   if (C?.out) return `<section class="task wait"><p>Skickar …</p></section>`;
@@ -198,14 +179,14 @@ function taskView(g, mine) {
   const ok = (label, a) => btn('do', label, 'go', JSON.stringify({i, a}), sel === null);
   if (k === 'role') return wrap(roleCard(p) + btn('do', 'Jag har sett min roll', 'go', JSON.stringify({i, a: {k: 'seen'}})));
   if (PICK[k]) { const c = PICK[k]; return wrap(`<h2>${many ? N(i) + ': ' : ''}${c[0]}</h2><p>${c[1]}</p><div class="pick">${g.can.map(j => `<button type="button" data-a="sel" data-x="${j}" aria-pressed="${sel === j}" class="${sel === j ? 'on' : ''}">${N(j)}</button>`).join('')}</div>${ok(sel === null ? 'Välj ett namn' : `${c[2]} ${N(sel)}`, {k: 'pick', x: sel})}`); }
-  if (k === 'vote') return wrap(`<h2>${N(g.pres)} som president och ${N(g.chan)} som kansler?</h2>${g.fas >= 3 ? `<p>Är ${N(g.chan)} Hitler vinner fascisterna direkt.</p>` : ''}<div class="vote">${[['Ja', 1], ['Nej', 0]].map(([t, v]) => `<button type="button" data-a="sel" data-x="${v}" aria-pressed="${sel === v}" class="${sel === v ? 'on' : ''}"><small>Valsedel</small>${t}</button>`).join('')}</div>${ok('Lägg rösten', {k: 'vote', x: sel === 1})}`);
+  if (k === 'vote') return wrap(`<h2>${N(g.pres)} som president och ${N(g.chan)} som kansler?</h2>${g.fas >= 3 ? `<p>Är ${N(g.chan)} Hitler vinner fascisterna direkt.</p>` : ''}<div class="vote">${[['Ja', 1], ['Nej', 0]].map(([t, v]) => `<button type="button" data-a="sel" data-x="${v}" aria-pressed="${sel === v}" class="${sel === v ? 'on' : ''}">${pic(v ? 'ja' : 'nej')}<span>${t}</span></button>`).join('')}</div>${ok('Lägg rösten', {k: 'vote', x: sel === 1})}`);
   if (k === 'pcards') return wrap(`<h2>Välj kortet du kastar</h2><p>De andra två går till ${N(g.chan)}.</p><div class="hand">${(p.hand || []).map(lawBtn).join('')}</div>${ok('Kasta kortet', {k: 'card', x: sel})}`);
   if (k === 'ccards') return wrap(`<h2>Välj kortet som blir lag</h2><div class="hand">${(p.hand || []).map(lawBtn).join('')}</div>${ok('Anta lagen', {k: 'card', x: sel})}${g.fas === 5 ? (g.vetoRefused ? `<p>${N(g.pres)} sa nej till veto. Du måste anta en lag.</p>` : btn('do', 'Föreslå veto', 'wide', JSON.stringify({i, a: {k: 'veto'}}))) : ''}`);
   if (k === 'veto') return wrap(`<h2>${N(g.chan)} vill lägga in veto</h2><p>Säger du ja kastas båda korten och räknaren för fallna regeringar går upp ett steg.</p><div class="pick">${btn('do', 'Ja, veto', '', JSON.stringify({i, a: {k: 'answer', x: true}}))}${btn('do', 'Nej, anta en lag', '', JSON.stringify({i, a: {k: 'answer', x: false}}))}</div>`);
   const r = p.result, done = btn('do', 'Klar', 'go', JSON.stringify({i, a: {k: 'done'}}));
   if (!r) return wrap('<p>Hämtar dina kort …</p>');
   if (k === 'peek') return wrap(`<h2>De tre översta korten</h2><p>Kortet till vänster ligger överst.</p><div class="hand">${r.cards.map(lawCard).join('')}</div>${done}`);
-  return wrap(`<div class="role ${r.party}">${ART[r.party]}<h2>${N(r.who)} är ${r.party === 'L' ? 'liberal' : 'fascist'}</h2>${r.party === 'F' ? '<p>Det kan också vara Hitler.</p>' : ''}</div>${done}`);
+  return wrap(`<div class="role party ${r.party}">${pic('parti-' + r.party)}<h2>${N(r.who)} är ${r.party === 'L' ? 'liberal' : 'fascist'}</h2>${r.party === 'F' ? '<p>Det kan också vara Hitler.</p>' : ''}</div>${done}`);
 }
 function waiting(g) {
   const list = a => { const n = a.map(N); return n.length > 3 ? `${n.length} spelare` : n.length > 1 ? n.slice(0, -1).join(', ') + ' och ' + n.at(-1) : n[0]; };
@@ -222,7 +203,7 @@ function tableView(g, mine) {
 }
 function boardView(g) {
   const pw = POWERS(g.names.length);
-  const slots = (side, k, n) => range(n).map(i => `<div class="slot ${i < k ? 'full' : ''}">${i < k ? ART[side] : side === 'F' ? (i === 5 ? 'Vinst' : pw[i] ? `<span><svg class="pw" viewBox="0 0 48 48" aria-hidden="true">${PW[pw[i]]}</svg>${PWSHORT[pw[i]]}</span>` : '') : i === 4 ? 'Vinst' : ''}</div>`).join('');
+  const slots = (side, k, n) => range(n).map(i => `<div class="slot ${i < k ? 'full' : ''}">${i < k ? pic('lag-' + side) : i === n - 1 ? `<span>${pic('parti-' + side)}Vinst</span>` : side === 'F' && pw[i] ? `<span>${pic('kraft-' + pw[i])}${PWSHORT[pw[i]]}</span>` : ''}</div>`).join('');
   const next = g.fas < 5 && pw[g.fas];
   return `<div class="board"><div class="track L"><header><h3>Liberala lagar</h3><span>${g.lib} av 5</span></header><div class="slots" style="--n:5">${slots('L', g.lib, 5)}</div></div>
   <div class="track F"><header><h3>Fascistiska lagar</h3><span>${g.fas} av 6</span></header><div class="slots" style="--n:6">${slots('F', g.fas, 6)}</div>${next ? `<p class="small" style="margin-bottom:0">Nästa fascistiska lag ger: ${PWNAME[next].toLowerCase()}</p>` : ''}</div>
