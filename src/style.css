@@ -31,7 +31,7 @@ input{width:100%;min-height:48px;background:var(--deep);border:2px solid var(--l
 .pick button{min-height:54px;overflow-wrap:anywhere}
 .task button.on:not(.go){background:var(--sun);box-shadow:inset 0 0 0 3px var(--cardink)}
 .hand{padding-top:10px;display:flex;gap:10px;justify-content:center}
-.task button.law,.law{flex:0 1 128px;aspect-ratio:5/7;padding:10px 6px;border-radius:8px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-family:"Grenze Gotisch",serif;font-size:21px;line-height:1.05;text-align:center;font-weight:800}
+.task button.law,.law{flex:0 1 128px;aspect-ratio:5/7;padding:10px 6px;border-radius:8px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-family:"Grenze Gotisch",serif;font-size:18px;line-height:1.05;text-align:center;font-weight:800}
 .task .law.L{background:#236f8c}.task .law.F{background:#b93222}.law svg{width:62%;fill:currentColor}
 .task button.law.on{background:#236f8c;box-shadow:0 0 0 4px var(--card),0 0 0 8px var(--cardink);transform:translateY(-6px)}.task button.law.F.on{background:#b93222}
 .vote{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -67,3 +67,19 @@ dialog{border:0;border-radius:12px;padding:16px;width:min(440px,calc(100vw - 24p
 .end{border-radius:12px;padding:22px 16px;color:#fff;margin-bottom:16px}.end.L{background:#236f8c}.end.F{background:#a42c1e}.end h1{font-size:44px}
 a{color:var(--sun)}
 @media(prefers-reduced-motion:no-preference){.task button.law{transition:transform .15s}}
+
+/* Tryckt kartong: ramar, papper och kortbaksidor */
+:root{--paper:repeating-linear-gradient(0deg,#0000 0 3px,#7a5a3008 3px 4px),repeating-linear-gradient(90deg,#0000 0 5px,#7a5a3008 5px 6px)}
+.task:not(.wait){background-image:var(--paper);box-shadow:0 5px 0 #0006}
+.track{border:3px solid var(--card);outline:3px solid #0005;border-radius:8px;box-shadow:0 5px 0 3px #0006;margin:3px}
+.track header{border-bottom:2px solid #f6ead266;padding-bottom:6px}
+.slot{border:2px dashed #f6ead277}.slot span{display:grid;justify-items:center;gap:3px;font-size:12px;letter-spacing:-.02em}.slot .pw{width:26px}
+.slot.full{border:2px solid var(--card);box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 4px currentColor;background-image:var(--paper);transform:rotate(-1.5deg)}.slot.full:nth-child(even){transform:rotate(1.5deg)}
+.F .slot{aspect-ratio:4/6.4}
+.task button.law,.law{border:4px solid var(--card);outline:2px solid #0003;box-shadow:0 3px 0 #0005}
+.role{border:6px solid var(--card);outline:2px solid #0004;border-radius:12px;padding:0 0 16px;overflow:hidden;min-height:480px;box-shadow:0 5px 0 #0005}
+.role svg{width:100%;height:auto;display:block;border-bottom:5px solid var(--card);margin-bottom:12px}.role p{padding:0 14px}.role h2{font-size:42px}
+.back{width:112px;aspect-ratio:5/7;margin:0 auto 4px;border-radius:9px;border:5px solid #fff8e6;outline:2px solid #0003;box-shadow:0 4px 0 #0004;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#33191b 0 8px,#45242a 8px 16px)}.back svg{width:62%;fill:var(--sun)}
+.task .vote button:not(.go){background:#fff8e6;border:2px solid var(--cardink);box-shadow:inset 0 0 0 4px #fff8e6,inset 0 0 0 5px var(--cardink),0 4px 0 #0004;border-radius:3px;min-height:128px;display:grid;place-content:center;gap:8px}.task .vote button.on:not(.go){background:var(--sun);box-shadow:inset 0 0 0 4px var(--sun),inset 0 0 0 7px var(--cardink)}
+.vote small{font:600 13px "Jost",sans-serif}
+.table .top-t{background:repeating-radial-gradient(ellipse at 30% 20%,#653f2d 0 9px,#5d3a2a 9px 18px)}
